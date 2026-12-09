@@ -35,6 +35,8 @@ import xyz.gianlu.librespot.common.Utils;
 import xyz.gianlu.librespot.metadata.PlayableId;
 import xyz.gianlu.librespot.player.Player;
 
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 import java.net.URL;
 import java.util.Objects;
 import java.util.Timer;
@@ -48,6 +50,8 @@ public class PlayerListener implements Player.EventsListener {
     private final com.spotifyxp.api.Player pl;
     public static boolean pauseTimer = false;
     public static boolean locked = true;
+    // Only tell the user once per session, otherwise every skipped track would open a dialog
+    private static boolean audioKeyErrorShown = false;
 
     class PlayerThread extends TimerTask {
         public void run() {
@@ -121,6 +125,30 @@ public class PlayerListener implements Player.EventsListener {
         }
         ConsoleLogging.error("Player failed! retry");
         ConsoleLogging.Throwable(e);
+        if (isAudioKeyError(e) && !audioKeyErrorShown) {
+            audioKeyErrorShown = true;
+            SwingUtilities.invokeLater(() -> GraphicalMessage.showMessageDialog(
+                    "dialogs.audio_key_error.title",
+                    "dialogs.audio_key_error.message",
+                    JOptionPane.ERROR_MESSAGE
+            ));
+        }
+    }
+
+    /**
+     * Checks whether the failure was caused by Spotify refusing to hand out the audio decryption key.
+     * This is what happens on accounts affected by Spotify's DRM change (librespot issue #1649).
+     */
+    private static boolean isAudioKeyError(Throwable throwable) {
+        // Cause chain depth is capped to guard against cyclic causes
+        for (int depth = 0; throwable != null && depth < 10; depth++, throwable = throwable.getCause()) {
+            String message = throwable.getMessage();
+            if (throwable.getClass().getSimpleName().contains("KeyError")
+                    || (message != null && message.toLowerCase().contains("audio key"))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override

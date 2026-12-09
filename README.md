@@ -1,4 +1,7 @@
-<h3> The future of NTify is unknown. Read the message below </h3>
+<h3> NTify is in maintenance mode </h3>
+
+> [!NOTE]
+> Because of the Spotify DRM change described below, the maintainer has stopped working on new features. The project is in maintenance mode: contributions are still welcome, and every change merged into `developer` still gets a new release. NTify still works for accounts that can obtain audio keys.
 
 > [!WARNING]
 > **Spotify account compatibility**
@@ -7,7 +10,7 @@
 >
 > This is a Spotify-side restriction, not a librespot configuration issue. See [issue #1649](https://github.com/librespot-org/librespot/issues/1649) for details (locked).
 
-<h4>If Spotify completely removes support for the older DRM and no workaround is available, I'll have to archive NTify</h4>
+<h4>If Spotify completely removes support for the older DRM and no workaround is available, NTify will be archived</h4>
 
 <p align="center">
   <a href="https://github.com/NTifyApp/NTify">
@@ -38,7 +41,9 @@
 * [Getting Started](#getting-started)
 * [Usage](#usage)
 * [New Login Methods](#new-login-methods)
-* [License](#license)
+* [Compiling](#compiling)
+* [Contributing](#contributing)
+* [Licenses](#licenses)
 * [Authors](#authors)
 * [Special Thanks](#Special-Thanks)
 </p>
@@ -85,7 +90,7 @@ If not existing, we'll resolve it 😊
 
 ## Built With
 
-NTify is built with <a href="https://github.com/NTify/NTify/blob/main/src/main/resources/setup/thirdparty.html">Thirdparty.html</a>
+NTify is built with <a href="https://github.com/NTifyApp/NTify/blob/developer/src/main/resources/setup/thirdparty.html">Thirdparty.html</a>
 
 ## Getting Started
 
@@ -105,7 +110,7 @@ NTify is built with <a href="https://github.com/NTify/NTify/blob/main/src/main/r
 
 ## Usage
 
-See **New Login Methods*.
+See [New Login Methods](#new-login-methods).
 
 Then, enjoy streaming.
 
@@ -115,7 +120,7 @@ Then, enjoy streaming.
 
 ## Compiling
 
-Clone repo with '--recursive', run init.py, build.py, find executable at target/NTify.jar.
+Clone the repo with `--recursive`, run init.py, build.py, find executable at target/NTify.jar.
 
 ## Contributing
 
@@ -125,7 +130,7 @@ Just make your desired changes and open a pull request
 
 1. Fork the Project
 2. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-3. Push to the Branch (`git push origin main`)
+3. Push to the Branch (`git push origin <your-branch>`)
 4. Open a Pull Request
 
 ## Licenses
@@ -144,7 +149,6 @@ Copyright to the following images goes to [Anthony](https://twitter.com/intent/u
 
 ## Special Thanks
 
-* [Werwolf2303](https://github.com/Werwolf2303/) - For working brilliantly on NTify
 * [Anthony](https://twitter.com/intent/user?screen_name=anthonydavenpod) - For heavily improving the readme, creating the logo, name & rebranding the setup image.
 * [Jri-creator](https://github.com/Jri-creator) - ~~For the base setup image (Old era)~~ For basic README contributions/fixes.
 <br>

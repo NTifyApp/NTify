@@ -310,6 +310,10 @@ dialogs:
       logs: "Logs"
       log: "Log"
 
+  audio_key_error:
+    title: "Afspelen niet mogelijk"
+    message: "Spotify weigerde de sleutel te geven die nodig is om dit nummer af te spelen (audio key error). Accounts die na een bepaalde datum zijn aangemaakt, kunnen geen audio meer afspelen in NTify omdat Spotify de DRM heeft gewijzigd. Er is momenteel geen oplossing bekend. Zie de NTify README op GitHub voor details."
+
   unable_to_open_page:
     title: "Pagina kan niet worden geopend"
     message: "Java meldt dat de Desktop-klasse niet wordt ondersteund en dat er geen browser is ingesteld in de NTify-instellingen"
