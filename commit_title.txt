@@ -1,1 +1,1 @@
-Switched api library
+Enter maintenance mode: update README, explain audio key errors to users
