@@ -152,7 +152,7 @@ public class Search extends JPanel implements View {
         searchfieldspanel.add(searchfilterpanel);
         searchfilterexcludeexplicit = new JRadioButton(PublicValues.language.translate("search.filters.exclude_explicit"));
         searchfilterexcludeexplicit.setBounds(6, 24, 130, 23);
-        searchfilterexcludeexplicit.setEnabled(false); //ToDo: Reverse engineer explicit filtering
+        searchfilterexcludeexplicit.setVisible(false);
         searchfilterpanel.add(searchfilterexcludeexplicit);
         searchfilterexcludeexplicit.setForeground(PublicValues.globalFontColor);
         searchfilterartist = new JRadioButton(PublicValues.language.translate("search.filters.artist"));
@@ -311,8 +311,6 @@ public class Search extends JPanel implements View {
                 } catch (IOException ex) {
                     ConsoleLogging.Throwable(ex);
                 }
-                //ToDo: Re-implement load more
-                //searchsonglist.addModifyAction(() -> ((DefaultTableModel) searchsonglist.getModel()).addRow(new Object[]{PublicValues.language.translate("general.load_more"), PublicValues.language.translate("general.load_more"), PublicValues.language.translate("general.load_more"), PublicValues.language.translate("general.load_more")}));
               } finally {
                   searchGuard.exit();
               }

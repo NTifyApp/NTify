@@ -97,7 +97,6 @@ public class Injector {
      *
      * @param path path of jar file
      */
-    //ToDo: Implement dependencies in plugin.json
     @SuppressWarnings("unchecked")
     public void loadJarAt(String path) {
         if (!path.split("\\.")[path.split("\\.").length - 1].equalsIgnoreCase("jar")) return; //Invalid file
