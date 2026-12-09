@@ -318,6 +318,10 @@ dialogs:
       logs: "Logs"
       log: "Log"
 
+  audio_key_error:
+    title: "Playback not possible"
+    message: "Spotify refused to provide the key needed to play this track (audio key error). Accounts created after a certain date can no longer play audio in NTify because Spotify changed its DRM. There is currently no known workaround. See the NTify README on GitHub for details."
+
   unable_to_open_page:
     title: "Unable to open page"
     message: "Java reports that the Desktop class is not supported and that no browser was set in NTify's settings"
