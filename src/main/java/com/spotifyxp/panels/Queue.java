@@ -47,7 +47,6 @@ public class Queue extends JScrollPane implements View {
         setVisible(false);
 
         queueList = new DDReorderList<>(queueListModel);
-        // ToDo: Fix multiple firing of onReordered when dragged
         queueList.setOnReordered((newIndex, oldIndex, name) -> {
             String uri = queueUriCache.get(oldIndex);
             queueUriCache.remove(oldIndex);

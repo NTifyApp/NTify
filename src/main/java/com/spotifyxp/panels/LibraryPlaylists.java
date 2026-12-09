@@ -303,7 +303,6 @@ public class LibraryPlaylists extends JSplitPane {
                 JOptionPane.showMessageDialog(ContentPanel.frame, PublicValues.language.translate("dialogs.change_playlist.dialogs.no_playlist_selected.message"), PublicValues.language.translate("general.error"), JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            //ToDo: Implement image change functionality
             try {
                 Playlist4ApiProto.SelectedListContent playlistRec = PublicValues.session.api().getPlaylist(PlaylistId.fromUri(playlistsUriCache.get(playlistsPlaylistsTable.getSelectedRow())));
                 ChangePlaylistDialog dialog = new ChangePlaylistDialog();

@@ -140,22 +140,6 @@ public enum GlobalContextMenus {
                             }, "Save track").start();
                             libraryChangeType = LibraryChange.Type.TRACK;
                             break;
-                        case "episode":
-                            new Thread(() -> {
-                                /*try {
-                                    InstanceManager.getSpotifyApi().saveEpisodesForCurrentUser(
-                                            uris.get(table.getSelectedRow()).split(":")[2]
-                                    ).build().execute();
-                                }catch (IOException e) {
-                                    ConsoleLogging.Throwable(e);
-                                }*/
-                                //ToDo: Reverse engineer episode saving
-                                //Problem is that I don't know how the spotify client knows the playlist id when the user
-                                //never saved an episode before
-                                JOptionPane.showMessageDialog(ContentPanel.frame, "Not implemented yet");
-                            }, "Save episode").start();
-                            libraryChangeType = LibraryChange.Type.EPISODE;
-                            break;
                         case "album":
                             new Thread(() -> {
                                 try {
@@ -191,7 +175,8 @@ public enum GlobalContextMenus {
 
         @Override
         public boolean showItem(JComponent component, ArrayList<String> uris) {
-            return true;
+        	String idType = uris.get(((JTable) component).getSelectedRow()).split(":")[1];
+            return !idType.equalsIgnoreCase("episode");
         }
     }),
     ADDTOPLAYLIST(new ContextMenu.GlobalContextMenuItem() {

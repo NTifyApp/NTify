@@ -104,27 +104,6 @@ public class LibraryEpisodes extends JScrollPane {
                 new Thread(() -> fetch()).start();
             }
         });
-        contextMenu.addItem(PublicValues.language.translate("library.episodes.context_menu.remove"), new Runnable() {
-            @Override
-            public void run() {
-                if(episodesTable.getSelectedRow() == -1) return;
-                new Thread(() -> {
-                    /*try {
-                        InstanceManager.getSpotifyApi().removeUsersSavedEpisodes(
-                                episodesUris.get(episodesTable.getSelectedRow()).split(":")[2]
-                        ).build().execute();
-                        Events.triggerEvent(SpotifyXPEvents.librarychange.getName(), new LibraryChange(
-                                episodesUris.get(episodesTable.getSelectedRow()),
-                                LibraryChange.Type.EPISODE,
-                                LibraryChange.Action.REMOVE
-                        ));
-                    }catch (IOException e) {
-                        ConsoleLogging.Throwable(e);
-                    }*/
-                    JOptionPane.showMessageDialog(ContentPanel.frame, "Not implemented yet");
-                }).start();
-            }
-        });
         contextMenu.addItem(PublicValues.language.translate("library.episodes.context_menu.view_description"), new Runnable() {
             @Override
             public void run() {
